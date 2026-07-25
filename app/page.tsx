@@ -30,11 +30,11 @@ const fiveDirections = [
 ];
 
 const timelineChoices = [
-  ["Lên ngôi", "22.12"],
-  ["Tuyển quân", "26.12"],
-  ["Tới Tam Điệp", "15.1"],
-  ["Mở chiến dịch", "25.1"],
-  ["Toàn thắng", "30.1"],
+  { label: "Lên ngôi", date: "22.12", image: "/images/phu-xuan-len-ngoi.png", alt: "Nguyễn Huệ lên ngôi Hoàng đế tại Phú Xuân" },
+  { label: "Tuyển quân", date: "26.12", image: "/images/nghe-an-tuyen-quan.png", alt: "Quang Trung tuyển thêm quân ở Nghệ An" },
+  { label: "Tới Tam Điệp", date: "15.1", image: "/images/tam-diep-chia-quan.png", alt: "Các tướng Tây Sơn hội quân và chia năm đạo tại Tam Điệp" },
+  { label: "Mở chiến dịch", date: "25.1", image: "/images/hanh-quan-than-toc.png", alt: "Đại quân Tây Sơn mở cuộc tiến công trong đêm Tết" },
+  { label: "Toàn thắng", date: "30.1", image: "/images/thang-long-chien-thang.png", alt: "Quân Tây Sơn tiến vào Thăng Long trong chiến thắng" },
 ];
 
 export default function LessonDeck() {
@@ -51,6 +51,7 @@ export default function LessonDeck() {
   const [shield, setShield] = useState(0);
   const [directions, setDirections] = useState<number[]>([]);
   const [timeline, setTimeline] = useState<number[]>([]);
+  const [timelineFocus, setTimelineFocus] = useState(0);
   const [drumPlaying, setDrumPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -89,6 +90,7 @@ export default function LessonDeck() {
   };
 
   const chooseTimeline = (index: number) => {
+    setTimelineFocus(index);
     if (timeline.includes(index)) return;
     if (index === timeline.length) setTimeline((items) => [...items, index]);
     else setTimeline([]);
@@ -281,9 +283,25 @@ export default function LessonDeck() {
 
         {slide === 10 && (
           <section className="lesson-slide timeline-slide">
+            <img
+              key={timelineChoices[timelineFocus].image}
+              className="slide-image timeline-image"
+              src={timelineChoices[timelineFocus].image}
+              alt={timelineChoices[timelineFocus].alt}
+            />
+            <div className="slide-scrim timeline-scrim" />
             <div className="slide-heading"><span className="slide-kicker">GAME · CHẠY ĐUA VỚI THỜI GIAN</span><h1>Chạm theo đúng thứ tự</h1><p>Sai một bước, đồng hồ quay lại.</p></div>
             <div className="timeline-board">
-              {timelineChoices.map((item,index) => <button key={item[0]} className={timeline.includes(index) ? "done" : ""} onClick={() => chooseTimeline(index)}><span>{item[1]}</span><b>{item[0]}</b></button>)}
+              {timelineChoices.map((item,index) => (
+                <button
+                  key={item.label}
+                  className={`${timeline.includes(index) ? "done" : ""} ${timelineFocus === index ? "active" : ""}`}
+                  aria-pressed={timelineFocus === index}
+                  onClick={() => chooseTimeline(index)}
+                >
+                  <span>{item.date}</span><b>{item.label}</b>
+                </button>
+              ))}
             </div>
             <div className={`timeline-result ${timeline.length === timelineChoices.length ? "complete" : ""}`}><strong>{timeline.length}/{timelineChoices.length}</strong><span>{timeline.length === timelineChoices.length ? "Mạch chiến dịch đã thông!" : "Bắt đầu từ quyết định ở Phú Xuân"}</span></div>
           </section>

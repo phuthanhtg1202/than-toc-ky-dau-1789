@@ -44,3 +44,22 @@ test("keeps the story, key facts and teacher plan", async () => {
     await access(new URL(`../public/images/${file}`, import.meta.url));
   }
 });
+
+test("timeline changes artwork at every milestone", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  for (const image of [
+    "phu-xuan-len-ngoi.png",
+    "nghe-an-tuyen-quan.png",
+    "tam-diep-chia-quan.png",
+    "hanh-quan-than-toc.png",
+    "thang-long-chien-thang.png",
+  ]) assert.match(page, new RegExp(image));
+  assert.match(page, /timelineFocus/);
+  assert.match(page, /timeline-image/);
+});
+
+test("uses Vietnamese-safe display typography", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /--display-font:\s*Arial, "Segoe UI", Tahoma, sans-serif/);
+  assert.doesNotMatch(css, /Georgia/);
+});
