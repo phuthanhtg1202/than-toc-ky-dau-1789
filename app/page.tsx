@@ -39,6 +39,7 @@ const timelineChoices = [
 
 export default function LessonDeck() {
   const [storyDone, setStoryDone] = useState(false);
+  const [lessonStarted, setLessonStarted] = useState(false);
   const [slide, setSlide] = useState(0);
   const [army, setArmy] = useState<"tay-son" | "thanh" | null>(null);
   const [heroOpen, setHeroOpen] = useState(false);
@@ -56,6 +57,7 @@ export default function LessonDeck() {
   const go = (target: number) => setSlide(Math.max(0, Math.min(TOTAL_SLIDES - 1, target)));
 
   useEffect(() => {
+    if (!storyDone || !lessonStarted) return;
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (target?.matches("button, a, input")) return;
@@ -64,7 +66,7 @@ export default function LessonDeck() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [slide]);
+  }, [slide, storyDone, lessonStarted]);
 
   useEffect(() => {
     if (!routePlaying || slide !== 5) return;
@@ -92,7 +94,38 @@ export default function LessonDeck() {
     else setTimeline([]);
   };
 
-  if (!storyDone) return <StoryBook onFinish={() => setStoryDone(true)} />;
+  const replayStory = () => {
+    setStoryDone(false);
+    setLessonStarted(false);
+    setSlide(0);
+  };
+
+  if (!storyDone) return <StoryBook onFinish={() => { setStoryDone(true); setLessonStarted(false); }} />;
+
+  if (!lessonStarted) return (
+    <main className="lesson-gateway">
+      <img src="/images/hanh-quan-than-toc.png" alt="Đoàn quân Tây Sơn hành quân thần tốc trong đêm Tết" />
+      <div className="gateway-scrim" />
+      <header className="gateway-topbar">
+        <div className="gateway-brand"><span>1789</span><b>Ngọc Hồi – Đống Đa</b></div>
+        <a href="/teacher" target="_blank" rel="noreferrer">Kế hoạch GV</a>
+      </header>
+      <section className="gateway-content">
+        <span className="slide-kicker">PHẦN 2 · BÀI HỌC TƯƠNG TÁC</span>
+        <h1>Từ câu chuyện<br />đến <em>mật mã chiến thắng</em></h1>
+        <div className="gateway-missions">
+          <article><strong>01</strong><div><b>Hồ sơ chiến dịch</b><p>Khi nào? Ai? Vì sao quan trọng?</p></div></article>
+          <article><strong>02</strong><div><b>Giải mã thần tốc</b><p>Tuyển quân · năm mũi · bất ngờ</p></div></article>
+          <article><strong>03</strong><div><b>Thử tài chỉ huy</b><p>Tuyến đường · nhập vai · mô phỏng</p></div></article>
+        </div>
+        <div className="gateway-actions">
+          <button onClick={replayStory}>← Đọc lại truyện</button>
+          <button onClick={() => { setSlide(1); setLessonStarted(true); }}>Bắt đầu bài học →</button>
+          <small>12 hoạt động · khoảng 30 phút</small>
+        </div>
+      </section>
+    </main>
+  );
 
   return (
     <main className={`deck-shell ${drumPlaying ? "drum-active" : ""}`}>
@@ -103,7 +136,7 @@ export default function LessonDeck() {
           {Array.from({ length: TOTAL_SLIDES }).map((_, index) => <button key={index} className={index === slide ? "active" : index < slide ? "seen" : ""} onClick={() => go(index)} />)}
         </div>
         <div className="deck-tools">
-          <button onClick={() => setStoryDone(false)}>Đọc truyện</button>
+          <button onClick={replayStory}>Đọc truyện</button>
           <button className={drumPlaying ? "playing" : ""} onClick={playDrum}>● Trống trận</button>
           <a href="/teacher" target="_blank" rel="noreferrer">Kế hoạch GV</a>
         </div>
@@ -118,7 +151,7 @@ export default function LessonDeck() {
               <span className="slide-kicker">CHIẾN THẮNG NGỌC HỒI – ĐỐNG ĐA</span>
               <h1>Thần tốc<br /><em>Kỷ Dậu</em></h1>
               <p>5 ngày xuyên Tết · 5 mũi tiến công</p>
-              <div><button onClick={playDrum}>● Nghe trống</button><button onClick={() => go(1)}>Bắt đầu nhiệm vụ →</button></div>
+              <div><button onClick={playDrum}>● Nghe trống</button><button onClick={() => go(1)}>Bắt đầu bài học →</button></div>
             </div>
           </section>
         )}
@@ -276,7 +309,7 @@ export default function LessonDeck() {
             <div className="finale-copy">
               <span className="slide-kicker">MẬT MÃ CHIẾN THẮNG</span><h1><span>TỐC ĐỘ</span><span>BẤT NGỜ</span><span>PHỐI HỢP</span></h1>
               <p>Em tự hào nhất về quyết định nào của Quang Trung?</p>
-              <div><button onClick={() => setStoryDone(false)}>Đọc lại truyện</button><button onClick={() => go(0)}>Trình chiếu lại ↻</button></div>
+              <div><button onClick={replayStory}>Đọc lại truyện</button><button onClick={() => go(0)}>Trình chiếu lại ↻</button></div>
             </div>
           </section>
         )}

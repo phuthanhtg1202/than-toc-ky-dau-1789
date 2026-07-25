@@ -10,6 +10,7 @@
   --jade: #466c58;
   --ink: #281a14;
   --white: #fff8e8;
+  --display-serif: "Times New Roman", Times, serif;
 }
 
 * { box-sizing: border-box; }
@@ -18,6 +19,15 @@ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSyst
 button, a { font: inherit; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+/* Times New Roman has stable, complete Vietnamese glyph shaping on Windows projectors. */
+.time-monument strong, .cover-copy h1, .cover-copy blockquote, .story-panel h1, .story-body,
+.gateway-brand span, .gateway-content h1, .gateway-missions strong, .gateway-missions b,
+.deck-cover-copy h1, .slide-heading h1, .date-layout h1 strong, .side-card h2, .hero-copy h1,
+.impact-tabs b, .route-console strong, .enemy-clock, .enemy-hud h1, .echo-copy h1,
+.shield-ui h1, .direction-hand b, .timeline-board span, .video-card h1, .finale-copy h1 {
+  font-family: var(--display-serif);
+}
 
 /* Storybook */
 .story-shell, .deck-shell { height: 100svh; overflow: hidden; background: var(--night); }
@@ -65,8 +75,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
 }
 .cover-copy button:hover, .reveal-button:hover, .story-controls button:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
 
-.story-panel { position: absolute; z-index: 7; right: 0; top: 0; height: 100%; width: min(46vw, 720px); padding: clamp(90px, 12vh, 150px) clamp(32px, 4.6vw, 80px) 76px; background: linear-gradient(100deg, rgba(24,15,11,.18), rgba(24,15,11,.93) 13%, #1b110d 72%); transform: translateX(105%); opacity: 0; transition: .68s cubic-bezier(.18,.85,.22,1); overflow-y: auto; cursor: default; }
+.story-panel { position: absolute; z-index: 7; right: 0; top: 0; height: 100%; width: min(46vw, 720px); display:grid; grid-template-rows:minmax(0,1fr) auto; padding:0; background: linear-gradient(100deg, rgba(24,15,11,.18), rgba(24,15,11,.93) 13%, #1b110d 72%); transform: translateX(105%); opacity: 0; transition: .68s cubic-bezier(.18,.85,.22,1); overflow:hidden; cursor: default; }
 .story-page.revealed .story-panel { transform: translateX(0); opacity: 1; }
+.story-panel-content { min-height:0; padding:clamp(90px,12vh,150px) clamp(32px,4.6vw,80px) 28px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
 .story-panel h1 { margin: 10px 0 24px; font: 900 clamp(34px, 4vw, 70px)/.94 Georgia, serif; letter-spacing: -.04em; }
 .story-body { color: #f2e8d7; font: 500 clamp(15px, 1.13vw, 19px)/1.62 Georgia, serif; }
 .story-body p { margin: 0 0 15px; }
@@ -74,9 +85,31 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
 .reveal-button { position: absolute; z-index: 15; right: 32px; bottom: 46px; display: grid; text-align: left; background: rgba(17,13,11,.82); color: var(--white); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(14px); }
 .reveal-button small { color: var(--gold); font-size: 10px; letter-spacing: .16em; }
 .reveal-button b { margin-top: 4px; font-size: 16px; }
-.story-controls { position: absolute; z-index: 20; right: 30px; bottom: 20px; display: flex; gap: 10px; }
+.story-controls { position:relative; z-index:20; display:flex; justify-content:flex-end; gap:10px; padding:12px clamp(20px,3vw,42px) 16px; border-top:1px solid rgba(255,255,255,.1); background:#160e0b; }
 .story-controls button:first-child { background: rgba(255,255,255,.12); color: var(--white); }
 .story-hint { position: absolute; z-index: 12; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; color: rgba(255,255,255,.66); font-size: 11px; letter-spacing: .07em; pointer-events: none; }
+
+/* Bridge from the storybook into the structured lesson */
+.lesson-gateway { position:relative; height:100svh; overflow:hidden; background:var(--night); }
+.lesson-gateway > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:subtleZoom 14s ease-in-out infinite alternate; }
+.gateway-scrim { position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,5,4,.96),rgba(8,5,4,.72) 58%,rgba(8,5,4,.18)),linear-gradient(0deg,rgba(8,5,4,.8),transparent 52%); }
+.gateway-topbar { position:absolute; z-index:5; inset:0 0 auto; height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; border-bottom:1px solid rgba(255,255,255,.13); background:rgba(16,11,9,.76); backdrop-filter:blur(14px); }
+.gateway-brand { display:flex; align-items:center; gap:12px; }
+.gateway-brand span { color:var(--gold); font:800 20px/1 Georgia,serif; letter-spacing:.08em; }
+.gateway-brand b { font-size:13px; letter-spacing:.09em; text-transform:uppercase; }
+.gateway-topbar a { border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:9px 14px; color:var(--white); font-size:12px; font-weight:800; text-decoration:none; }
+.gateway-content { position:absolute; z-index:4; left:6vw; top:50%; transform:translateY(-46%); width:min(930px,72vw); }
+.gateway-content h1 { margin:8px 0 26px; font:900 clamp(50px,6.3vw,105px)/.86 Georgia,serif; letter-spacing:-.05em; }
+.gateway-content h1 em { color:var(--gold); font-style:italic; }
+.gateway-missions { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.gateway-missions article { display:grid; grid-template-columns:auto 1fr; gap:14px; min-height:106px; padding:18px; border:1px solid rgba(255,255,255,.16); border-radius:18px; background:rgba(18,12,9,.7); backdrop-filter:blur(10px); }
+.gateway-missions strong { color:var(--gold); font:900 28px/1 Georgia,serif; }
+.gateway-missions b { font:800 20px/1.05 Georgia,serif; }
+.gateway-missions p { margin:8px 0 0; color:var(--paper-2); font-size:13px; line-height:1.35; }
+.gateway-actions { display:flex; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+.gateway-actions button { border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:13px 19px; background:rgba(255,255,255,.08); font-weight:900; cursor:pointer; }
+.gateway-actions button:nth-child(2) { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+.gateway-actions small { flex-basis:100%; color:var(--paper-2); margin-left:4px; }
 
 /* Deck */
 .deck-topbar { grid-template-columns: minmax(230px, 1.2fr) minmax(280px, 1.5fr) minmax(280px, 1.1fr); }
@@ -265,7 +298,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
   .story-tools button:first-child, .deck-tools button:nth-child(2) { display:none; }
   .story-page { inset:60px 0 0; }
   .slide-stage, .storybook-stage { padding-top:60px; }
-  .story-panel { width:100%; height:58%; top:auto; bottom:0; padding:42px 25px 58px; background:linear-gradient(0deg,#1b110d 82%,transparent); }
+  .story-panel { width:100%; height:58%; top:auto; bottom:0; padding:0; background:linear-gradient(0deg,#1b110d 82%,rgba(27,17,13,.9)); }
+  .story-panel-content { padding:42px 25px 24px; }
   .story-page.revealed > img { transform:scale(1.04) translateY(-17%); }
   .story-page.revealed .time-monument { bottom:auto; top:24px; transform:scale(.48); transform-origin:left top; }
   .time-monument { max-width:88vw; top:45px; }
@@ -281,8 +315,151 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
   .hero-copy, .enemy-hud, .echo-copy, .shield-ui, .video-card, .finale-copy { width:84vw; }
 }
 
+@media (max-width: 620px) {
+  .lesson-gateway > img, .slide-image, .story-page.image-only > img { animation:none; }
+  .story-topbar, .deck-topbar, .gateway-topbar, .gateway-missions article,
+  .side-card, .impact-tabs button, .route-console, .deck-nav { backdrop-filter:none; }
+  .story-topbar, .deck-topbar { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:0 12px; }
+  .story-brand, .deck-brand { min-width:0; gap:8px; }
+  .story-brand b, .deck-brand b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; }
+  .story-tools a, .deck-tools a { display:none; }
+  .story-tools button, .deck-tools button { padding:8px 10px; font-size:10px; }
+
+  .story-panel { height:62%; padding:0; background:linear-gradient(0deg,#1b110d 88%,rgba(27,17,13,.9)); }
+  .story-panel-content { padding:25px 20px 20px; }
+  .story-panel h1 { margin:6px 0 14px; font-size:clamp(31px,9vw,43px); line-height:.96; }
+  .story-body { font-size:14px; line-height:1.47; }
+  .story-body p { margin-bottom:12px; }
+  .story-panel small { margin-top:18px; }
+  .story-page.revealed > img { transform:scale(1.05) translateY(-19%); }
+  .story-page.revealed .time-monument { left:16px; right:16px; top:18px; bottom:auto; max-width:calc(100% - 32px); transform:none; }
+  .story-page.revealed .time-monument span { font-size:9px; }
+  .story-page.revealed .time-monument strong { font-size:clamp(34px,10vw,50px); line-height:.9; }
+  .story-page.revealed .time-monument em { max-width:72vw; margin-top:6px; font-size:10px; line-height:1.25; }
+  .story-controls { gap:7px; padding:9px 12px 10px; }
+  .story-controls button { flex:1; padding:12px 10px; font-size:12px; white-space:normal; }
+  .story-cover .time-monument { left:20px; top:24px; max-width:calc(100% - 40px); }
+  .story-cover .time-monument span { font-size:9px; }
+  .story-cover .time-monument strong { font-size:clamp(36px,10.5vw,52px); }
+  .story-cover .time-monument em { margin-top:7px; font-size:11px; }
+  .cover-copy { left:20px; bottom:28px; width:calc(100% - 40px); }
+  .cover-copy p { margin-bottom:7px; font-size:9px; }
+  .cover-copy h1 { max-width:330px; font-size:clamp(40px,11.8vw,58px); line-height:.84; text-wrap:balance; }
+  .cover-copy blockquote { margin:12px 0 15px; font-size:14px; }
+  .cover-copy button, .reveal-button { padding:12px 17px; font-size:12px; }
+  .reveal-button { right:14px; bottom:18px; }
+
+  .gateway-topbar { height:60px; padding:0 14px; }
+  .gateway-brand { min-width:0; gap:8px; }
+  .gateway-brand b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; }
+  .gateway-topbar a { padding:8px 10px; font-size:10px; }
+  .gateway-content { left:0; top:60px; bottom:0; transform:none; width:100%; padding:24px 18px 28px; overflow-y:auto; }
+  .gateway-content h1 { margin:5px 0 17px; font-size:clamp(38px,11vw,54px); line-height:.9; }
+  .gateway-content h1, .cover-copy h1, .story-panel h1, .slide-heading h1,
+  .deck-cover-copy h1, .hero-copy h1, .enemy-hud h1, .echo-copy h1,
+  .shield-ui h1, .video-card h1, .finale-copy h1 { letter-spacing:-.015em; }
+  .gateway-missions { grid-template-columns:1fr; gap:7px; }
+  .gateway-missions article { min-height:0; padding:12px 14px; }
+  .gateway-missions strong { font-size:22px; }
+  .gateway-missions b { font-size:17px; }
+  .gateway-missions p { margin-top:5px; font-size:12px; }
+  .gateway-actions { padding-bottom:10px; }
+  .gateway-actions button { flex:1; padding:12px 10px; font-size:12px; }
+
+  .lesson-slide { overflow:hidden; }
+  .slide-heading { left:18px; right:18px; top:20px; max-height:142px; overflow:hidden; }
+  .slide-heading h1 { margin-top:4px; font-size:clamp(31px,9vw,43px); line-height:.94; }
+  .slide-heading > p { font-size:13px; }
+  .slide-kicker { font-size:9px; letter-spacing:.14em; }
+  .deck-nav { right:10px; bottom:9px; }
+
+  .deck-cover-copy { left:20px; top:50%; width:calc(100% - 40px); }
+  .deck-cover-copy h1 { font-size:clamp(60px,20vw,88px); }
+  .deck-cover-copy > p { margin:17px 0; font-size:14px; }
+  .deck-cover-copy > div { flex-wrap:wrap; gap:8px; }
+  .deck-cover-copy button { padding:11px 14px; font-size:12px; }
+
+  .date-layout { padding:24px 18px 76px; justify-content:center; }
+  .date-layout h1 small { font-size:15px; }
+  .date-layout h1 strong { font-size:clamp(78px,25vw,110px); line-height:.85; }
+  .fact-rail { width:100%; display:grid; grid-template-columns:1fr auto 1fr; gap:2px 8px; padding:10px 12px; }
+  .fact-rail b { font-size:18px; }
+  .fact-rail i { font-size:11px; }
+  .fact-rail span { grid-row:1/3; grid-column:2; align-self:center; }
+  .date-layout > p { margin-top:12px; font-size:12px; line-height:1.4; }
+
+  .side-cards { inset:148px 12px 68px; grid-template-columns:1fr 1fr; gap:7px; }
+  .side-card { border-radius:16px; padding:13px 10px; overflow-y:auto; }
+  .side-card:hover, .side-card.open { transform:none; }
+  .side-card small { font-size:8px; letter-spacing:.09em; }
+  .side-card h2 { margin:7px 0 4px; font-size:20px; }
+  .side-card > b { font-size:13px; }
+  .side-card div { grid-template-columns:1fr; gap:4px; margin-top:10px; }
+  .side-card div span { padding:6px; font-size:10px; }
+
+  .hero-copy, .enemy-hud, .echo-copy, .shield-ui, .video-card, .finale-copy { left:18px; right:18px; top:20px; bottom:64px; width:auto; max-height:none; transform:none; overflow-y:auto; padding:12px 0; }
+  .hero-copy h1 { font-size:clamp(70px,22vw,98px); line-height:.72; }
+  .hero-copy > p { font-size:15px; }
+  .hero-traits { gap:6px; margin-top:12px; }
+  .hero-traits b { padding:7px 8px; font-size:11px; }
+
+  .impact-tabs { left:14px; right:14px; top:196px; bottom:66px; grid-template-columns:1fr; gap:7px; overflow-y:auto; }
+  .impact-tabs button { min-height:82px; padding:13px 15px; border-radius:15px; }
+  .impact-tabs button.active { transform:none; }
+  .impact-tabs b { display:inline; margin-left:9px; font-size:20px; }
+  .impact-tabs p { margin:7px 0 0; font-size:12px; }
+
+  .route-slide .slide-heading { top:18px; }
+  .route-line { left:12px; right:12px; top:137px; grid-template-columns:repeat(3,1fr); row-gap:8px; }
+  .route-line button { gap:2px; }
+  .route-line i { width:34px; height:34px; font-size:11px; }
+  .route-line b { font-size:11px; }
+  .route-line span { font-size:10px; }
+  .route-console { left:12px; right:12px; bottom:62px; padding:11px 12px; border-radius:14px; gap:8px; }
+  .route-console > div { gap:1px 9px; }
+  .route-console strong { font-size:27px; }
+  .route-console b { font-size:16px; }
+  .route-console span, .route-console small { font-size:10px; }
+  .route-console button { padding:10px 12px; font-size:11px; }
+
+  .enemy-clock { margin-top:8px; font-size:clamp(49px,15vw,66px); }
+  .enemy-hud h1 { margin:12px 0 8px; font-size:clamp(32px,9vw,43px); }
+  .enemy-hud > p { font-size:14px; line-height:1.4; }
+  .enemy-controls { margin-top:14px; flex-wrap:wrap; gap:7px; }
+  .enemy-controls button { padding:9px 12px; font-size:11px; }
+
+  .echo-copy h1, .shield-ui h1, .video-card h1 { margin:6px 0 16px; font-size:clamp(39px,11vw,52px); line-height:.91; }
+  .echo-meter { gap:7px; margin-bottom:14px; }
+  .echo-meter i { width:38px; }
+  .echo-copy p, .shield-status, .video-card > p { font-size:12px; }
+  .shield-status { gap:8px; }
+  .watch-window { grid-template-columns:44px 1fr; padding:13px; }
+  .watch-window > span { width:44px; height:44px; }
+  .watch-window small { font-size:10px; }
+
+  .directions-slide .slide-heading, .timeline-slide .slide-heading { top:18px; }
+  .directions-slide .slide-heading { max-height:184px; }
+  .directions-slide .direction-hand { top:205px; }
+  .direction-hand, .timeline-board { left:12px; right:12px; top:164px; bottom:126px; grid-template-columns:repeat(5,minmax(112px,1fr)); gap:7px; overflow-x:auto; overflow-y:hidden; padding:6px 2px 10px; }
+  .direction-hand button { min-height:120px; padding:18px 9px 12px; }
+  .direction-hand button:nth-child(2), .direction-hand button:nth-child(3), .direction-hand button:nth-child(4) { transform:none; }
+  .direction-hand b { font-size:16px; }
+  .timeline-board button { min-height:116px; }
+  .timeline-board span { font-size:24px; }
+  .timeline-board b { font-size:12px; }
+  .coordination-result, .timeline-result { bottom:62px; width:calc(100% - 96px); justify-content:center; text-align:center; font-size:11px; }
+  .timeline-result strong { flex:0 0 auto; width:48px; height:48px; }
+
+  .video-card > a { margin-top:12px; padding:11px 15px; font-size:12px; }
+  .finale-copy h1 { margin:7px 0 18px; font-size:clamp(46px,14vw,66px); line-height:.83; }
+  .finale-copy h1 span:nth-child(2), .finale-copy h1 span:nth-child(3) { margin-left:0; }
+  .finale-copy > p { font-size:14px; }
+  .finale-copy > div { flex-wrap:wrap; }
+  .finale-copy button { padding:10px 13px; font-size:11px; }
+}
+
 @media (max-height: 680px) and (min-width: 901px) {
-  .story-panel { padding-top:45px; }
+  .story-panel-content { padding-top:45px; }
   .story-body { font-size:14px; line-height:1.45; }
   .story-panel h1 { margin-bottom:12px; }
   .slide-heading { top:4vh; }

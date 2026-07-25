@@ -211,10 +211,16 @@ export default function StoryBook({ onFinish }: StoryBookProps) {
             </div>
           ) : (
             <aside className="story-panel" aria-hidden={!revealed}>
-              <span className="story-kicker">{current.kicker}</span>
-              <h1>{current.title}</h1>
-              <div className="story-body">{current.text.map((p) => <p key={p}>{p}</p>)}</div>
-              <small>Trang {page} / {storyPages.length - 1}</small>
+              <div className="story-panel-content">
+                <span className="story-kicker">{current.kicker}</span>
+                <h1>{current.title}</h1>
+                <div className="story-body">{current.text.map((p) => <p key={p}>{p}</p>)}</div>
+                <small>Trang {page} / {storyPages.length - 1}</small>
+              </div>
+              <nav className="story-controls">
+                <button onClick={() => go(page - 1)}>← Trang trước</button>
+                <button onClick={advance}>{page === storyPages.length - 1 ? "Kết thúc truyện · Vào bài học →" : "Lật trang →"}</button>
+              </nav>
             </aside>
           )}
         </article>
@@ -225,13 +231,9 @@ export default function StoryBook({ onFinish }: StoryBookProps) {
           </button>
         )}
 
-        {!current.cover && revealed && (
-          <nav className="story-controls">
-            <button onClick={() => go(page - 1)}>← Trang trước</button>
-            <button onClick={advance}>{page === storyPages.length - 1 ? "Vào bài học →" : "Lật trang →"}</button>
-          </nav>
+        {(current.cover || !revealed) && (
+          <p className="story-hint">{current.cover ? "Bấm Mở truyện để bắt đầu" : "Nhìn kỹ bức tranh. Bấm thêm một lần để nghe chuyện."}</p>
         )}
-        <p className="story-hint">{current.cover ? "Bấm Mở truyện để bắt đầu" : revealed ? "Bấm → hoặc phím cách để lật trang" : "Nhìn kỹ bức tranh. Bấm thêm một lần để nghe chuyện."}</p>
       </section>
     </main>
   );

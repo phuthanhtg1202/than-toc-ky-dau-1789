@@ -32,9 +32,12 @@ test("keeps the story, key facts and teacher plan", async () => {
   assert.match(page, /Quang Trung/);
   assert.match(page, /TỐC ĐỘ/);
   assert.match(page, /MÔ PHỎNG · NGỌC HỒI/);
+  assert.match(page, /PHẦN 2 · BÀI HỌC TƯƠNG TÁC/);
+  assert.match(page, /Bắt đầu bài học/);
   assert.equal(story.match(/milestone:/g)?.length, 9);
   assert.match(story, /Rạng sáng 30\.1\.1789/);
   assert.match(story, /Hiện lời kể/);
+  assert.match(story, /Kết thúc truyện · Vào bài học/);
   assert.match(teacher, /60 phút/);
   assert.match(teacher, /00:00–02:00/);
   for (const file of ["quang-trung-cover.png", "phu-xuan-len-ngoi.png", "nghe-an-tuyen-quan.png", "hanh-quan-than-toc.png", "tam-diep-chia-quan.png", "ha-hoi-bat-ngo.png", "ngoc-hoi-khien-rom.png", "thang-long-chien-thang.png"]) {
