@@ -6,12 +6,12 @@ import StoryBook from "./StoryBook";
 const TOTAL_SLIDES = 13;
 
 const routeStops = [
-  { date: "22.12", place: "Phú Xuân", note: "Lên ngôi · xuất quân" },
-  { date: "26.12", place: "Nghệ An", note: "Tuyển quân" },
-  { date: "15.1", place: "Tam Điệp", note: "Chia 5 đạo" },
-  { date: "25.1", place: "Gián Khẩu", note: "Giao thừa tiến công" },
-  { date: "28.1", place: "Hà Hồi", note: "Bao vây · gọi hàng" },
-  { date: "30.1", place: "Thăng Long", note: "Toàn thắng" },
+  { date: "22.12", place: "Phú Xuân", note: "Lên ngôi · xuất quân", image: "/images/phu-xuan-len-ngoi.png", alt: "Nguyễn Huệ lên ngôi Hoàng đế tại Phú Xuân" },
+  { date: "26.12", place: "Nghệ An", note: "Tuyển quân", image: "/images/nghe-an-tuyen-quan.png", alt: "Quang Trung tuyển thêm quân tại Nghệ An" },
+  { date: "15.1", place: "Tam Điệp", note: "Chia 5 đạo", image: "/images/tam-diep-chia-quan.png", alt: "Các tướng Tây Sơn chia quân thành năm đạo tại Tam Điệp" },
+  { date: "25.1", place: "Gián Khẩu", note: "Giao thừa tiến công", image: "/images/hanh-quan-than-toc.png", alt: "Đại quân Tây Sơn hành quân trong đêm giao thừa" },
+  { date: "28.1", place: "Hà Hồi", note: "Bao vây · gọi hàng", image: "/images/ha-hoi-bat-ngo.png", alt: "Quân Tây Sơn bất ngờ bao vây đồn Hà Hồi" },
+  { date: "30.1", place: "Thăng Long", note: "Toàn thắng", image: "/images/thang-long-chien-thang.png", alt: "Quân Tây Sơn tiến vào Thăng Long trong chiến thắng" },
 ];
 
 const enemyPhases = [
@@ -74,7 +74,7 @@ export default function LessonDeck() {
     const timer = window.setTimeout(() => {
       if (route >= routeStops.length - 1) setRoutePlaying(false);
       else setRoute((value) => value + 1);
-    }, 1050);
+    }, 1800);
     return () => window.clearTimeout(timer);
   }, [routePlaying, route, slide]);
 
@@ -215,12 +215,13 @@ export default function LessonDeck() {
 
         {slide === 5 && (
           <section className="lesson-slide route-slide">
+            <img key={routeStops[route].image} className="slide-image route-image" src={routeStops[route].image} alt={routeStops[route].alt} />
             <div className="route-map-bg" />
             <div className="slide-heading"><span className="slide-kicker">MÔ PHỎNG · ĐƯỜNG HÀNH QUÂN</span><h1>Chạy đồng hồ chiến dịch</h1></div>
             <div className="route-line">
               {routeStops.map((stop,index) => <button key={stop.place} className={`${index <= route ? "reached" : ""} ${index === route ? "current" : ""}`} onClick={() => {setRoute(index);setRoutePlaying(false);}}><i>{index === route ? "♞" : "●"}</i><b>{stop.place}</b><span>{stop.date}</span></button>)}
             </div>
-            <div className="route-console">
+            <div className="route-console" aria-live="polite">
               <div><small>MỐC {route + 1}/{routeStops.length}</small><strong>{routeStops[route].date}</strong><b>{routeStops[route].place}</b><span>{routeStops[route].note}</span></div>
               <button onClick={() => { if (route === routeStops.length - 1) setRoute(0); setRoutePlaying(true); }}>{routePlaying ? "Đang hành quân…" : route === routeStops.length - 1 ? "Chạy lại ↻" : "Xuất quân →"}</button>
             </div>

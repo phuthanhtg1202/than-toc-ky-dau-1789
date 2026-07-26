@@ -64,6 +64,21 @@ test("timeline changes artwork at every milestone", async () => {
   assert.match(page, /THĂNG LONG/);
 });
 
+test("campaign clock changes a full-screen scene at all six stops", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.equal(page.match(/const routeStops = \[/g)?.length, 1);
+  assert.match(page, /className="slide-image route-image"/);
+  assert.match(page, /routeStops\[route\]\.image/);
+  for (const image of [
+    "phu-xuan-len-ngoi.png",
+    "nghe-an-tuyen-quan.png",
+    "tam-diep-chia-quan.png",
+    "hanh-quan-than-toc.png",
+    "ha-hoi-bat-ngo.png",
+    "thang-long-chien-thang.png",
+  ]) assert.match(page, new RegExp(image));
+});
+
 test("uses Vietnamese-safe display typography", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(css, /--display-font:\s*Arial, "Segoe UI", Tahoma, sans-serif/);

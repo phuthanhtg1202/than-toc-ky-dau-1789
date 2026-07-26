@@ -173,8 +173,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
 .impact-tabs p { margin: 12px 0 0; opacity: 0; transition: .25s; }
 .impact-tabs .active p { opacity: 1; }
 
-.route-slide { background: radial-gradient(circle at 50% 65%, #6c3c22, #1b1110 64%); }
-.route-map-bg { position: absolute; inset: 0; opacity: .38; background: repeating-linear-gradient(120deg, transparent 0 90px, rgba(241,185,74,.05) 91px 93px), radial-gradient(circle at 65% 30%, rgba(241,185,74,.24), transparent 32%); }
+.route-slide { background:#1b1110; }
+.route-image { filter:saturate(1.08) brightness(.88); animation:routeImageIn .78s cubic-bezier(.2,.8,.2,1) both, subtleZoom 14s ease-in-out .78s infinite alternate; }
+.route-map-bg { position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,rgba(9,6,5,.62),rgba(9,6,5,.08) 54%,rgba(9,6,5,.24)),linear-gradient(180deg,rgba(9,6,5,.12),rgba(9,6,5,.08) 48%,rgba(9,6,5,.78)),repeating-linear-gradient(120deg,transparent 0 90px,rgba(241,185,74,.035) 91px 93px); }
 .route-slide .slide-heading { top: 5vh; }
 .route-line { position: absolute; z-index: 3; left: 6vw; right: 6vw; top: 39vh; display: grid; grid-template-columns: repeat(6,1fr); }
 .route-line::before { content:""; position: absolute; left: 7%; right: 7%; top: 24px; height: 4px; background: rgba(255,255,255,.18); }
@@ -301,6 +302,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
 @keyframes storyDrift { to { transform:scale(1.055) translateX(-.7%); } }
 @keyframes soundPulse { to { box-shadow:0 0 22px rgba(241,185,74,.45); } }
 @keyframes routePulse { to { box-shadow:0 0 42px rgba(241,185,74,.85); } }
+@keyframes routeImageIn { from { opacity:.12; filter:saturate(.35) brightness(.58) blur(10px); } to { opacity:1; filter:saturate(1.08) brightness(.88) blur(0); } }
 @keyframes echoFlash { from { transform:scaleX(.2); } }
 @keyframes smokeDrift { to { transform:translateX(-8%) translateY(3%); } }
 @keyframes scan { to { transform:translateY(20px); } }
