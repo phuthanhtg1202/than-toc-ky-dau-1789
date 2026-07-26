@@ -30,11 +30,11 @@ const fiveDirections = [
 ];
 
 const timelineChoices = [
-  { label: "Lên ngôi", date: "22.12", image: "/images/phu-xuan-len-ngoi.png", alt: "Nguyễn Huệ lên ngôi Hoàng đế tại Phú Xuân" },
-  { label: "Tuyển quân", date: "26.12", image: "/images/nghe-an-tuyen-quan.png", alt: "Quang Trung tuyển thêm quân ở Nghệ An" },
-  { label: "Tới Tam Điệp", date: "15.1", image: "/images/tam-diep-chia-quan.png", alt: "Các tướng Tây Sơn hội quân và chia năm đạo tại Tam Điệp" },
-  { label: "Mở chiến dịch", date: "25.1", image: "/images/hanh-quan-than-toc.png", alt: "Đại quân Tây Sơn mở cuộc tiến công trong đêm Tết" },
-  { label: "Toàn thắng", date: "30.1", image: "/images/thang-long-chien-thang.png", alt: "Quân Tây Sơn tiến vào Thăng Long trong chiến thắng" },
+  { label: "Lên ngôi", date: "22.12", fullDate: "22.12.1788", place: "PHÚ XUÂN", moment: "Lên ngôi Hoàng đế · xuất quân ra Bắc", panel: "right", image: "/images/phu-xuan-len-ngoi.png", alt: "Nguyễn Huệ lên ngôi Hoàng đế tại Phú Xuân" },
+  { label: "Tuyển quân", date: "26.12", fullDate: "26.12.1788", place: "NGHỆ AN", moment: "Tuyển thêm quân · duyệt binh", panel: "right", image: "/images/nghe-an-tuyen-quan.png", alt: "Quang Trung tuyển thêm quân ở Nghệ An" },
+  { label: "Tới Tam Điệp", date: "15.1", fullDate: "15.1.1789", place: "TAM ĐIỆP", moment: "Hội quân · chia thành năm đạo", panel: "left", image: "/images/tam-diep-chia-quan.png", alt: "Các tướng Tây Sơn hội quân và chia năm đạo tại Tam Điệp" },
+  { label: "Mở chiến dịch", date: "25.1", fullDate: "25.1.1789", place: "HÀ HỒI – NGỌC HỒI", moment: "Đêm 30 Tết · bất ngờ tiến công", panel: "right", image: "/images/hanh-quan-than-toc.png", alt: "Đại quân Tây Sơn mở cuộc tiến công trong đêm Tết" },
+  { label: "Toàn thắng", date: "30.1", fullDate: "30.1.1789", place: "THĂNG LONG", moment: "Trưa mùng 5 Tết · đại quân tiến vào thành", panel: "right", image: "/images/thang-long-chien-thang.png", alt: "Quân Tây Sơn tiến vào Thăng Long trong chiến thắng" },
 ];
 
 export default function LessonDeck() {
@@ -291,6 +291,16 @@ export default function LessonDeck() {
             />
             <div className="slide-scrim timeline-scrim" />
             <div className="slide-heading"><span className="slide-kicker">GAME · CHẠY ĐUA VỚI THỜI GIAN</span><h1>Chạm theo đúng thứ tự</h1><p>Sai một bước, đồng hồ quay lại.</p></div>
+            <div
+              key={`${timelineChoices[timelineFocus].place}-${timelineFocus}`}
+              className={`timeline-scene ${timelineChoices[timelineFocus].panel}`}
+              aria-live="polite"
+            >
+              <span>CẢNH {timelineFocus + 1} / {timelineChoices.length}</span>
+              <strong>{timelineChoices[timelineFocus].fullDate}</strong>
+              <h2>{timelineChoices[timelineFocus].place}</h2>
+              <p>{timelineChoices[timelineFocus].moment}</p>
+            </div>
             <div className="timeline-board">
               {timelineChoices.map((item,index) => (
                 <button

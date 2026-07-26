@@ -56,6 +56,12 @@ test("timeline changes artwork at every milestone", async () => {
   ]) assert.match(page, new RegExp(image));
   assert.match(page, /timelineFocus/);
   assert.match(page, /timeline-image/);
+  assert.match(page, /timeline-scene/);
+  assert.match(page, /PHÚ XUÂN/);
+  assert.match(page, /NGHỆ AN/);
+  assert.match(page, /TAM ĐIỆP/);
+  assert.match(page, /HÀ HỒI – NGỌC HỒI/);
+  assert.match(page, /THĂNG LONG/);
 });
 
 test("uses Vietnamese-safe display typography", async () => {
